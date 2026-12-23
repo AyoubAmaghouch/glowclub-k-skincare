@@ -705,6 +705,92 @@
     .hero-badge{position:relative}
     .cta .wrap{flex-direction:column;align-items:flex-start}
   }
+  /* ===== Panel Admin GlowClub ===== */
+  .admin-section{display:none;background:radial-gradient(780px 500px at 90% 0%,rgba(241,173,184,.20),transparent 58%),linear-gradient(180deg,#17100f,#0f0b0b);color:var(--sand)}
+  .admin-section.open{display:block}
+  .admin-section h2{color:#fdf3f1}.admin-section h2 em{color:var(--pink)}
+  .admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .admin-head p{max-width:58ch;line-height:1.75;color:var(--muted);margin-top:1rem}
+  .admin-note{padding:1rem 1.15rem;border-radius:18px;border:1px solid rgba(236,210,154,.45);background:rgba(236,210,154,.08);line-height:1.65;font-size:.9rem;margin-bottom:1.4rem}
+  .admin-note b{color:var(--gold)}
+  .admin-login{max-width:480px;margin:0 auto;padding:clamp(1.4rem,4vw,2.2rem);border-radius:26px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+  .admin-login h3{font-family:var(--serif);font-size:2.1rem;color:#fff8f5;margin-bottom:.5rem}
+  .admin-login p{line-height:1.7;color:var(--muted);font-size:.92rem}
+  .admin-login code{display:inline-block;margin:.9rem 0;padding:.45rem .8rem;border-radius:999px;background:rgba(248,202,205,.16);border:1px dashed rgba(248,202,205,.55);color:var(--pink-soft);font-weight:800;letter-spacing:.06em}
+  .admin-login label{display:grid;gap:.5rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-soft);margin-top:.6rem}
+  .admin-login input{min-height:52px;border-radius:16px;border:1px solid var(--glass-border);background:rgba(255,255,255,.08);color:var(--cream);padding:.85rem 1rem;outline:none}
+  .admin-login .btn{width:100%;margin-top:1.1rem}
+  .admin-dash{display:none}.admin-dash.show{display:block}
+  .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem}
+  .stat-card{padding:1.25rem;border-radius:22px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+  .stat-card span{display:block;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+  .stat-card b{display:block;font-family:var(--serif);font-size:2.5rem;line-height:1.1;color:#fff8f5;margin-top:.35rem}
+  .stat-card small{color:var(--muted);line-height:1.5}
+  .admin-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem}
+  .admin-tab{min-height:46px;padding:.7rem 1.15rem;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-soft);color:var(--sand);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .admin-tab.active{background:linear-gradient(140deg,#fbd9dc,var(--pink));color:var(--ink);border-color:rgba(255,255,255,.7)}
+  .admin-tab .count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:.45rem;border-radius:999px;background:rgba(10,10,10,.18);font-size:.72rem}
+  .admin-tools{display:grid;grid-template-columns:minmax(220px,1fr) 220px;gap:.9rem;margin-bottom:1.2rem}
+  .admin-tools input,.admin-tools select{min-height:50px;width:100%;border-radius:16px;border:1px solid var(--glass-border);background:rgba(255,255,255,.07);color:var(--cream);padding:.8rem 1rem;outline:none}
+  .admin-tools select option{color:#261817}
+  .order-list,.msg-list,.stock-list{display:grid;gap:1rem}
+  .order-card,.msg-card{padding:1.3rem;border-radius:24px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+  .order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid rgba(255,235,238,.16)}
+  .ticket-no{font-family:var(--serif);font-size:1.9rem;color:#fff8f5;line-height:1}
+  .ticket-no small{display:block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.45rem}
+  .demo-badge{display:inline-block;margin-left:.55rem;vertical-align:middle;padding:.28rem .6rem;border-radius:999px;border:1px dashed rgba(236,210,154,.7);color:var(--gold);font-family:var(--sans);font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .status-wrap{display:grid;gap:.4rem;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+  .status-select{min-height:46px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.1);color:#fff8f5;padding:.6rem 2.2rem .6rem 1rem;font-weight:800;outline:none}
+  .status-select option{color:#261817}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;padding:1.1rem 0}
+  .order-grid h4,.msg-card h4{font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);margin-bottom:.7rem}
+  .order-grid p,.msg-card p{line-height:1.7;font-size:.94rem}
+  .order-grid a{color:var(--pink-soft);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .order-items{list-style:none;display:grid;gap:.45rem}
+  .order-items li{display:flex;justify-content:space-between;gap:1rem;line-height:1.5;font-size:.94rem}
+  .order-items b{color:var(--gold);white-space:nowrap}
+  .order-total{display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(255,235,238,.16);font-weight:800;color:#fff8f5}
+  .order-total strong{color:var(--gold)}
+  .cod{display:inline-block;margin-top:.6rem;padding:.35rem .7rem;border-radius:999px;background:rgba(236,210,154,.14);border:1px solid rgba(236,210,154,.45);color:var(--gold);font-size:.72rem;font-weight:800}
+  .order-actions{display:flex;flex-wrap:wrap;gap:.65rem;padding-top:1rem;border-top:1px solid rgba(255,235,238,.16)}
+  .admin-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.15rem;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--glass-border);background:rgba(255,255,255,.08);color:#fff8f5;transition:transform .25s,background .25s}
+  .admin-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.15)}
+  .admin-btn svg{width:17px;height:17px;flex:none}
+  .admin-btn.whatsapp{background:linear-gradient(140deg,#3ddc84,#1faa59);border-color:rgba(255,255,255,.5);color:#062b16;box-shadow:0 12px 30px rgba(31,170,89,.3)}
+  .admin-btn.danger{color:#ffb3ba}
+  .admin-empty{padding:2.4rem 1.4rem;text-align:center;border:1px dashed rgba(241,173,184,.4);border-radius:24px;color:var(--muted);line-height:1.7}
+  .admin-empty h3{font-family:var(--serif);font-size:1.9rem;color:#fff8f5;margin-bottom:.5rem}
+  .msg-meta{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem;color:var(--muted);font-size:.85rem}
+  .msg-card h3{font-family:var(--serif);font-size:1.6rem;color:#fff8f5;margin-bottom:.4rem}
+  .stock-row{display:grid;grid-template-columns:64px 1fr auto auto;gap:1rem;align-items:center;padding:1rem 1.15rem;border-radius:22px;background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+  .stock-row img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+  .stock-row h3{color:#fff8f5;font-size:1rem;line-height:1.35}
+  .stock-row p{color:var(--muted);font-size:.86rem;margin-top:.3rem;line-height:1.5}
+  .stock-price{color:var(--gold);font-weight:800;white-space:nowrap}
+  .stock-edit{display:flex;align-items:center;gap:.5rem}
+  .stock-edit label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+  .stock-edit input{width:76px;min-height:46px;border-radius:14px;border:1px solid var(--glass-border);background:rgba(255,255,255,.09);color:#fff8f5;padding:.6rem;text-align:center;font-weight:800;outline:none}
+  .stock-badge{font-size:.7rem;font-weight:800;padding:.3rem .6rem;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.5);color:#8df0b6}
+  .stock-badge.low{background:rgba(236,210,154,.14);border-color:rgba(236,210,154,.55);color:var(--gold)}
+  .stock-badge.out{background:rgba(255,120,130,.14);border-color:rgba(255,120,130,.55);color:#ffb3ba}
+  .ticket-modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:1rem;background:rgba(8,3,7,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .ticket-modal.open{display:grid}
+  .ticket-paper{width:min(440px,100%);max-height:88vh;overflow-y:auto;background:#fffaf8;color:#261817;border-radius:22px;padding:1.8rem;box-shadow:0 34px 90px rgba(0,0,0,.5)}
+  .ticket-paper .t-brand{text-align:center;padding-bottom:1rem;border-bottom:2px dashed #e3cbc6}
+  .ticket-paper .t-brand b{font-family:var(--serif);font-style:italic;font-size:2rem;color:#8d4b5d}
+  .ticket-paper .t-brand span{display:block;font-size:.62rem;font-weight:800;letter-spacing:.4em;color:#a65368;margin-top:.2rem}
+  .ticket-paper pre{white-space:pre-wrap;font-family:var(--sans);font-size:.92rem;line-height:1.75;margin:1.1rem 0}
+  .ticket-paper .t-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+  .ticket-paper .admin-btn{border-color:rgba(131,89,91,.4);background:#f8e4e6;color:#261817}
+  .ticket-paper .admin-btn.primary{background:var(--pink);border-color:var(--pink)}
+  @media (max-width:900px){.admin-stats{grid-template-columns:1fr 1fr}.stock-row{grid-template-columns:56px 1fr}.stock-price{grid-column:2}.stock-edit{grid-column:2}}
+  @media (max-width:620px){.admin-tools,.order-grid{grid-template-columns:1fr}.admin-stats{grid-template-columns:1fr 1fr;gap:.7rem}.stat-card{padding:1rem}.stat-card b{font-size:2rem}.order-actions .admin-btn{flex:1 1 100%}}
+  @media print{
+    body>*{display:none!important}
+    .ticket-modal{display:grid!important;position:static;background:none;padding:0;backdrop-filter:none}
+    .ticket-paper{box-shadow:none;max-height:none;width:100%}
+    .ticket-paper .t-actions{display:none!important}
+  }
 </style>
 
 <script>
@@ -1110,6 +1196,64 @@
   </section>
 </main>
 
+<!-- Panel Admin -->
+<section class="admin-section" id="admin" aria-label="Panel administrateur GlowClub">
+  <div class="wrap">
+    <div class="admin-head">
+      <div>
+        <p class="kicker">GlowClub · Back-office</p>
+        <h2>Panel <em>Admin</em></h2>
+        <p>Commandes, tickets clients, réponses WhatsApp, messages et stock — koulchi f blassa wehda. Beddel statut dyal commande, w sifet ticket l client b WhatsApp b click wehda.</p>
+      </div>
+      <button class="btn btn-ghost" type="button" id="adminClose">Retour à la boutique</button>
+    </div>
+
+    <div class="admin-note"><b>Prototype :</b> les commandes et messages sont enregistrés dans ce navigateur (localStorage), sur cet appareil uniquement. Pour recevoir les vraies commandes de tous les clients sur plusieurs appareils, il faudra brancher un backend avec base de données et une vraie authentification admin.</div>
+
+    <form class="admin-login" id="adminLoginForm">
+      <h3>Connexion admin</h3>
+      <p>Mot de passe de démonstration du prototype :</p>
+      <code>admin123</code>
+      <label>Mot de passe
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe admin" required />
+      </label>
+      <button class="btn btn-primary" type="submit">Ouvrir le panel</button>
+    </form>
+
+    <div class="admin-dash" id="adminDash">
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Sections du panel admin">
+        <button class="admin-tab active" type="button" data-admin-tab="orders" role="tab" aria-selected="true">Commandes<span class="count" id="ordersCount">0</span></button>
+        <button class="admin-tab" type="button" data-admin-tab="messages" role="tab" aria-selected="false">Messages<span class="count" id="messagesCount">0</span></button>
+        <button class="admin-tab" type="button" data-admin-tab="stock" role="tab" aria-selected="false">Produits &amp; stock</button>
+        <button class="admin-tab" type="button" id="adminLogout">Se déconnecter</button>
+      </div>
+
+      <div id="adminOrdersPane">
+        <div class="admin-tools">
+          <input id="adminSearch" type="search" placeholder="Rechercher : ticket, client, téléphone, ville…" aria-label="Rechercher une commande" />
+          <select id="adminStatusFilter" aria-label="Filtrer par statut">
+            <option value="all">Tous les statuts</option>
+            <option>Nouvelle</option><option>Confirmée</option><option>Expédiée</option>
+            <option>Livrée</option><option>Annulée</option>
+          </select>
+        </div>
+        <div class="order-list" id="orderList"></div>
+      </div>
+
+      <div id="adminMessagesPane" hidden>
+        <div class="msg-list" id="messageList"></div>
+      </div>
+
+      <div id="adminStockPane" hidden>
+        <p style="line-height:1.7;color:var(--muted);margin-bottom:1.1rem">Stock de démonstration, modifiable ici et enregistré dans ce navigateur. Dans la version finale, le stock viendra de la base de données et baissera automatiquement à chaque commande.</p>
+        <div class="stock-list" id="stockList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="footer-grid">
     <div>
@@ -1126,6 +1270,7 @@
       <a href="#commande">Commande</a>
       <a href="#compte">Mon compte</a>
       <a href="#contact">Contact</a>
+      <a href="#admin" id="adminLink">Admin</a>
     </nav>
   </div>
   <p class="copyright">© <span id="year"></span> GlowClub K-Skincare — Livraison partout au Maroc · Paiement à la livraison</p>
@@ -1154,6 +1299,17 @@
     <button class="btn btn-primary" id="checkoutBtn" disabled>Passer la commande</button>
   </div>
 </aside>
+<div class="ticket-modal" id="ticketModal" role="dialog" aria-modal="true" aria-label="Ticket de commande">
+  <div class="ticket-paper">
+    <div class="t-brand"><b>GlowClub</b><span>K-SKINCARE</span></div>
+    <pre id="ticketText"></pre>
+    <div class="t-actions">
+      <button class="admin-btn primary" type="button" id="ticketPrintBtn">Télécharger le ticket</button>
+      <button class="admin-btn" type="button" id="ticketCopyBtn">Copier le ticket</button>
+      <button class="admin-btn" type="button" id="ticketCloseBtn">Fermer</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1565,18 +1721,33 @@
     var subtotal = cartSubtotal();
     var delivery = deliveryFee(subtotal);
     var total = subtotal + delivery;
-    var ref = "GC-" + Math.floor(100000 + Math.random() * 900000);
+    var ref = nextTicketNumber();
+    saveAdminOrder({
+      ticket: ref,
+      date: new Date().toISOString(),
+      name: String(data.get("name") || ""),
+      phone: String(data.get("phone") || ""),
+      city: String(data.get("city") || ""),
+      district: String(data.get("district") || ""),
+      address: String(data.get("address") || ""),
+      note: String(data.get("note") || ""),
+      items: entries.map(function(item){ return {id:item.product.id, name:item.product.name, price:item.product.price, qty:item.qty}; }),
+      subtotal: subtotal, delivery: delivery, total: total,
+      payment: "Paiement à la livraison (COD)",
+      status: "Nouvelle", demo: false
+    });
     lastOrder = {ref:ref, total:total, city:String(data.get("city") || ""), status:"Commande reçue — préparation en cours"};
     var itemsHtml = entries.map(function(item){
       return "<li>" + item.qty + " × " + item.product.name + " — " + money(item.product.price * item.qty) + "</li>";
     }).join("");
     var confirmation = document.getElementById("orderConfirmation");
     confirmation.innerHTML =
-      "<h4>Merci, " + String(data.get("name") || "") + " !</h4>" +
-      "<p>Votre commande <strong>" + ref + "</strong> est bien enregistrée pour une livraison à <strong>" + lastOrder.city + "</strong>.</p>" +
+      "<h4>Merci, " + escapeHtml(data.get("name") || "") + " !</h4>" +
+      "<p>Votre commande <strong>" + ref + "</strong> est bien enregistrée pour une livraison à <strong>" + escapeHtml(lastOrder.city) + "</strong>.</p>" +
       "<ul>" + itemsHtml + "</ul>" +
       "<p>Livraison : " + (delivery === 0 ? "offerte" : money(delivery)) + " · <strong>Total à payer à la livraison : " + money(total) + "</strong>.</p>" +
-      "<p>Nous vous appellerons au " + String(data.get("phone") || "") + " pour confirmer avant l’expédition.</p>" +
+      "<p>Nous vous appellerons au " + escapeHtml(data.get("phone") || "") + " pour confirmer avant l’expédition.</p>" +
+      "<p>Ticket <strong>" + ref + "</strong> enregistré : il apparaît maintenant dans le panel Admin (lien « Admin » en bas de page), prêt à être envoyé par WhatsApp.</p>" +
       "<div class=\"form-actions\"><button class=\"btn btn-ghost\" type=\"button\" id=\"copyOrder\">Copier le récapitulatif</button></div>";
     confirmation.classList.add("show");
     document.getElementById("copyOrder").addEventListener("click", function(){
@@ -1623,13 +1794,13 @@
     var orderText = lastOrder ? lastOrder.ref + " · " + money(lastOrder.total) : "Aucune commande pour le moment";
     var statusText = lastOrder ? lastOrder.status : "Vos prochaines commandes apparaîtront ici.";
     card.innerHTML =
-      "<h4>Bonjour, " + account.name + "</h4>" +
-      "<p>Compte Privilège actif pour " + account.email + ".</p>" +
+      "<h4>Bonjour, " + escapeHtml(account.name) + "</h4>" +
+      "<p>Compte Privilège actif pour " + escapeHtml(account.email) + ".</p>" +
       "<div class=\"profile-grid\">" +
         "<div><b>100 points</b><span>Points de bienvenue GlowClub</span></div>" +
         "<div><b>Statut Privilège</b><span>Avantages fidélité activés</span></div>" +
-        "<div><b>" + orderText + "</b><span>Dernière commande</span></div>" +
-        "<div><b>Suivi</b><span>" + statusText + "</span></div>" +
+        "<div><b>" + escapeHtml(orderText) + "</b><span>Dernière commande</span></div>" +
+        "<div><b>Suivi</b><span>" + escapeHtml(statusText) + "</span></div>" +
       "</div>";
     card.classList.add("show");
   }
@@ -1652,6 +1823,15 @@
   document.getElementById("contactForm").addEventListener("submit", function(event){
     event.preventDefault();
     var data = new FormData(event.target);
+    saveAdminMessage({
+      date: new Date().toISOString(),
+      name: String(data.get("name") || ""),
+      email: String(data.get("email") || ""),
+      subject: String(data.get("subject") || ""),
+      message: String(data.get("message") || ""),
+      demo: false
+    });
+    showToast("Message enregistré — visible dans le panel Admin, section Messages.");
     var subject = encodeURIComponent("[GlowClub] " + String(data.get("subject") || "Message client"));
     var body = encodeURIComponent(
       "Bonjour GlowClub,\n\n" + String(data.get("message") || "") +
@@ -1664,6 +1844,343 @@
     mailLink.click();
     mailLink.remove();
   });
+
+  /* ===== Panel Admin : commandes, tickets WhatsApp, messages, stock =====
+     Prototype : tout est enregistré en localStorage dans CE navigateur.
+     Version réelle multi-appareils = backend + base de données. */
+  var ADMIN_ORDERS_KEY = "glowclub_orders_v1";
+  var ADMIN_MESSAGES_KEY = "glowclub_messages_v1";
+  var ADMIN_STOCK_KEY = "glowclub_stock_v1";
+  var ORDER_STATUSES = ["Nouvelle","Confirmée","Expédiée","Livrée","Annulée"];
+  var adminLoggedIn = false;
+  var currentTicketOrder = null;
+
+  function escapeHtml(value){
+    return String(value == null ? "" : value)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function storageGet(key, fallback){
+    try{
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+  function storageSet(key, value){
+    try{ window.localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+  function demoOrder(ticket, daysAgo, name, phone, city, district, address, items, status){
+    var subtotal = items.reduce(function(s,i){ return s + i.price * i.qty; },0);
+    var delivery = deliveryFee(subtotal);
+    var date = new Date(); date.setDate(date.getDate() - daysAgo);
+    return {ticket:ticket, date:date.toISOString(), name:name, phone:phone, city:city,
+      district:district, address:address, note:"", items:items, subtotal:subtotal,
+      delivery:delivery, total:subtotal + delivery,
+      payment:"Paiement à la livraison (COD)", status:status, demo:true};
+  }
+  function seedAdminData(){
+    if(!storageGet(ADMIN_ORDERS_KEY, null)){
+      var p = function(id, qty){ var prod = productById(id); return {id:id, name:prod.name, price:prod.price, qty:qty}; };
+      storageSet(ADMIN_ORDERS_KEY, [
+        demoOrder("GC-0001", 2, "Sara Benali (démo)", "0612345678", "Casablanca", "Maârif",
+          "Rue des Orangers, n° 12, appt 4", [p("serum-eclat",1), p("masque-the-vert",2)], "Livrée"),
+        demoOrder("GC-0002", 1, "Yasmine El Amrani (démo)", "0661234567", "Tanger", "Centre-ville",
+          "Avenue Mohammed V, immeuble Al Manar", [p("huile-nettoyante",1), p("mousse-figue",1), p("toner-hydratant",1)], "Confirmée"),
+        demoOrder("GC-0003", 0, "Khadija Mansouri (démo)", "0677654321", "Rabat", "Agdal",
+          "Rue Oued Fès, n° 8", [p("ecran-solaire",1), p("creme-hydratante",1)], "Nouvelle")
+      ]);
+    }
+    if(!storageGet(ADMIN_MESSAGES_KEY, null)){
+      var d = new Date(); d.setDate(d.getDate() - 1);
+      storageSet(ADMIN_MESSAGES_KEY, [{
+        date:d.toISOString(), name:"Salma (démo)", email:"salma@exemple.ma",
+        subject:"Conseil routine peau sensible",
+        message:"Bonjour GlowClub, j’ai la peau sensible avec des rougeurs. Quelle routine me conseillez-vous pour commencer ? Merci !",
+        demo:true
+      }]);
+    }
+    if(!storageGet(ADMIN_STOCK_KEY, null)){
+      var stock = {};
+      PRODUCTS.forEach(function(prod, i){ stock[prod.id] = [24,18,30,12,9,15,21,60][i] || 10; });
+      storageSet(ADMIN_STOCK_KEY, stock);
+    }
+  }
+  function getOrders(){ return storageGet(ADMIN_ORDERS_KEY, []); }
+  function getMessages(){ return storageGet(ADMIN_MESSAGES_KEY, []); }
+  function nextTicketNumber(){
+    seedAdminData();
+    var max = 0;
+    getOrders().forEach(function(order){
+      var n = parseInt(String(order.ticket || "").replace(/\D/g,""), 10);
+      if(!isNaN(n) && n > max) max = n;
+    });
+    var next = String(max + 1);
+    while(next.length < 4) next = "0" + next;
+    return "GC-" + next;
+  }
+  function saveAdminOrder(order){
+    seedAdminData();
+    var orders = getOrders();
+    orders.unshift(order);
+    storageSet(ADMIN_ORDERS_KEY, orders);
+    if(adminLoggedIn) renderAdmin();
+  }
+  function saveAdminMessage(message){
+    seedAdminData();
+    var messages = getMessages();
+    messages.unshift(message);
+    storageSet(ADMIN_MESSAGES_KEY, messages);
+    if(adminLoggedIn) renderAdmin();
+  }
+  function formatDate(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("fr-FR", {day:"2-digit", month:"short", year:"numeric"}) +
+      " · " + d.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+  }
+  function whatsappNumber(phone){
+    var digits = String(phone || "").replace(/\D/g,"");
+    if(digits.indexOf("00212") === 0) digits = digits.slice(2);
+    else if(digits.charAt(0) === "0") digits = "212" + digits.slice(1);
+    else if(digits.indexOf("212") !== 0) digits = "212" + digits;
+    return digits;
+  }
+  function ticketText(order){
+    var lines = order.items.map(function(i){
+      return "• " + i.qty + " × " + i.name + " — " + money(i.price * i.qty);
+    }).join("\n");
+    var address = [order.address, order.district, order.city].filter(Boolean).join(", ");
+    return "Bonjour " + order.name.replace(/\s*\(démo\)\s*/,"") + ", hna GlowClub K-Skincare.\n\n" +
+      "Ticket de commande : " + order.ticket + "\n" +
+      "Date : " + formatDate(order.date) + "\n\n" +
+      "Produits :\n" + lines + "\n\n" +
+      "Sous-total : " + money(order.subtotal) + "\n" +
+      "Livraison : " + (order.delivery === 0 ? "offerte" : money(order.delivery)) + "\n" +
+      "Total à payer à la livraison : " + money(order.total) + "\n" +
+      "Paiement : à la livraison (espèces)\n" +
+      "Adresse de livraison : " + address + "\n" +
+      (order.note ? "Note : " + order.note + "\n" : "") +
+      "\nMerci pour votre confiance ! Ghadi ntaslo bik bach nconfirmiw la commande avant l’expédition.\n— GlowClub K-Skincare";
+  }
+  function copyText(text, successMessage){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); showToast(successMessage); }
+      catch(e){ showToast("Copie non disponible sur ce navigateur."); }
+      ta.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(successMessage); }, fallback);
+    } else fallback();
+  }
+  function renderAdminStats(orders){
+    var active = orders.filter(function(o){ return o.status !== "Annulée"; });
+    var revenue = active.reduce(function(s,o){ return s + o.total; },0);
+    var pending = orders.filter(function(o){ return o.status === "Nouvelle" || o.status === "Confirmée"; }).length;
+    var delivered = orders.filter(function(o){ return o.status === "Livrée"; }).length;
+    document.getElementById("adminStats").innerHTML =
+      "<div class=\"stat-card\"><span>Total commandes</span><b>" + orders.length + "</b><small>Tickets enregistrés dans ce navigateur</small></div>" +
+      "<div class=\"stat-card\"><span>Chiffre d’affaires</span><b>" + money(revenue) + "</b><small>Hors commandes annulées</small></div>" +
+      "<div class=\"stat-card\"><span>En attente</span><b>" + pending + "</b><small>Nouvelles + confirmées à traiter</small></div>" +
+      "<div class=\"stat-card\"><span>Livrées</span><b>" + delivered + "</b><small>Commandes terminées</small></div>";
+    document.getElementById("ordersCount").textContent = orders.length;
+    document.getElementById("messagesCount").textContent = getMessages().length;
+  }
+  function renderOrders(){
+    var orders = getOrders();
+    renderAdminStats(orders);
+    var query = normalize(document.getElementById("adminSearch").value.trim());
+    var status = document.getElementById("adminStatusFilter").value;
+    var filtered = orders.filter(function(o){
+      var hay = normalize([o.ticket,o.name,o.phone,o.city,o.district,o.status].join(" "));
+      return (!query || hay.indexOf(query) !== -1) && (status === "all" || o.status === status);
+    });
+    var list = document.getElementById("orderList");
+    if(!filtered.length){
+      list.innerHTML = "<div class=\"admin-empty\"><h3>Aucune commande ici</h3><p>Passe une commande depuis la boutique, ou change le filtre : elle apparaîtra ici avec son ticket.</p></div>";
+      return;
+    }
+    list.innerHTML = filtered.map(function(o){
+      var options = ORDER_STATUSES.map(function(s){
+        return "<option" + (s === o.status ? " selected" : "") + ">" + s + "</option>";
+      }).join("");
+      var items = o.items.map(function(i){
+        return "<li><span>" + i.qty + " × " + escapeHtml(i.name) + "</span><b>" + money(i.price * i.qty) + "</b></li>";
+      }).join("");
+      var wa = "https://wa.me/" + whatsappNumber(o.phone) + "?text=" + encodeURIComponent(ticketText(o));
+      return "<article class=\"order-card\">" +
+        "<div class=\"order-top\"><div class=\"ticket-no\">" + escapeHtml(o.ticket) +
+          (o.demo ? "<span class=\"demo-badge\">Démo</span>" : "") +
+          "<small>" + escapeHtml(formatDate(o.date)) + "</small></div>" +
+          "<label class=\"status-wrap\">Statut<select class=\"status-select\" data-status-for=\"" + escapeHtml(o.ticket) + "\" aria-label=\"Statut de la commande " + escapeHtml(o.ticket) + "\">" + options + "</select></label></div>" +
+        "<div class=\"order-grid\">" +
+          "<div><h4>Client</h4><p><strong style=\"color:#fff8f5\">" + escapeHtml(o.name) + "</strong><br>" +
+          "<a href=\"tel:" + escapeHtml(o.phone) + "\">" + escapeHtml(o.phone) + "</a><br>" +
+          escapeHtml([o.address, o.district, o.city].filter(Boolean).join(", ")) +
+          (o.note ? "<br>Note : " + escapeHtml(o.note) : "") + "</p></div>" +
+          "<div><h4>Produits</h4><ul class=\"order-items\">" + items + "</ul>" +
+          "<div class=\"order-total\"><span>Total (livraison " + (o.delivery === 0 ? "offerte" : money(o.delivery)) + " incluse)</span><strong>" + money(o.total) + "</strong></div>" +
+          "<span class=\"cod\">Paiement à la livraison · COD</span></div>" +
+        "</div>" +
+        "<div class=\"order-actions\">" +
+          "<a class=\"admin-btn whatsapp\" href=\"" + wa + "\" target=\"_blank\" rel=\"noopener\">" +
+          "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z\"/></svg>" +
+          "WhatsApp client</a>" +
+          "<button class=\"admin-btn\" type=\"button\" data-copy-ticket=\"" + escapeHtml(o.ticket) + "\">Copier le ticket</button>" +
+          "<button class=\"admin-btn\" type=\"button\" data-print-ticket=\"" + escapeHtml(o.ticket) + "\">Voir le ticket</button>" +
+          "<button class=\"admin-btn danger\" type=\"button\" data-delete-order=\"" + escapeHtml(o.ticket) + "\">Supprimer</button>" +
+        "</div></article>";
+    }).join("");
+  }
+  function renderMessages(){
+    var messages = getMessages();
+    var list = document.getElementById("messageList");
+    if(!messages.length){
+      list.innerHTML = "<div class=\"admin-empty\"><h3>Aucun message</h3><p>Les messages envoyés depuis le formulaire de contact apparaîtront ici.</p></div>";
+      return;
+    }
+    list.innerHTML = messages.map(function(m){
+      var wa = "";
+      return "<article class=\"msg-card\">" +
+        "<div class=\"msg-meta\"><span>" + escapeHtml(formatDate(m.date)) + (m.demo ? " · Démo" : "") + "</span>" +
+        "<a href=\"mailto:" + escapeHtml(m.email) + "\" style=\"color:var(--pink-soft);font-weight:800\">" + escapeHtml(m.email) + "</a></div>" +
+        "<h4>" + escapeHtml(m.name) + "</h4><h3>" + escapeHtml(m.subject) + "</h3>" +
+        "<p>" + escapeHtml(m.message) + "</p>" +
+        "<div class=\"order-actions\"><a class=\"admin-btn\" href=\"mailto:" + escapeHtml(m.email) +
+          "?subject=" + encodeURIComponent("Re: [GlowClub] " + m.subject) + "\">Répondre par e-mail</a>" + wa + "</div></article>";
+    }).join("");
+  }
+  function renderStock(){
+    var stock = storageGet(ADMIN_STOCK_KEY, {});
+    document.getElementById("stockList").innerHTML = PRODUCTS.map(function(p){
+      var qty = typeof stock[p.id] === "number" ? stock[p.id] : 0;
+      var badge = qty === 0 ? "<span class=\"stock-badge out\">Rupture</span>"
+        : qty <= 10 ? "<span class=\"stock-badge low\">Stock faible</span>"
+        : "<span class=\"stock-badge\">En stock</span>";
+      return "<div class=\"stock-row\"><img src=\"" + p.image + "\" alt=\"" + escapeHtml(p.alt) + "\">" +
+        "<div><h3>" + escapeHtml(p.name) + "</h3><p>" + escapeHtml(p.brand + " · " + p.category) + "</p>" + badge + "</div>" +
+        "<span class=\"stock-price\">" + money(p.price) + "</span>" +
+        "<div class=\"stock-edit\"><label for=\"stock-" + p.id + "\">Stock</label>" +
+        "<input id=\"stock-" + p.id + "\" type=\"number\" min=\"0\" step=\"1\" value=\"" + qty + "\" data-stock-for=\"" + p.id + "\" aria-label=\"Stock de " + escapeHtml(p.name) + "\"></div></div>";
+    }).join("");
+  }
+  function renderAdmin(){ renderOrders(); renderMessages(); renderStock(); }
+  function openAdmin(){
+    seedAdminData();
+    document.getElementById("admin").classList.add("open");
+    document.getElementById("admin").scrollIntoView({behavior:"smooth"});
+    if(adminLoggedIn) renderAdmin();
+  }
+  function closeAdmin(){
+    document.getElementById("admin").classList.remove("open");
+    document.getElementById("accueil").scrollIntoView({behavior:"smooth"});
+  }
+  document.getElementById("adminLink").addEventListener("click", function(event){
+    event.preventDefault(); openAdmin();
+  });
+  document.getElementById("adminClose").addEventListener("click", closeAdmin);
+  document.getElementById("adminLoginForm").addEventListener("submit", function(event){
+    event.preventDefault();
+    if(document.getElementById("adminPassword").value === "admin123"){
+      adminLoggedIn = true;
+      document.getElementById("adminLoginForm").style.display = "none";
+      document.getElementById("adminDash").classList.add("show");
+      renderAdmin();
+      showToast("Bienvenue dans le panel Admin GlowClub.");
+    } else {
+      showToast("Mot de passe incorrect — démo : admin123");
+    }
+    document.getElementById("adminPassword").value = "";
+  });
+  document.getElementById("adminLogout").addEventListener("click", function(){
+    adminLoggedIn = false;
+    document.getElementById("adminDash").classList.remove("show");
+    document.getElementById("adminLoginForm").style.display = "block";
+    showToast("Panel Admin verrouillé.");
+  });
+  document.querySelectorAll("[data-admin-tab]").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll("[data-admin-tab]").forEach(function(item){
+        var selected = item === tab;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-selected", selected);
+      });
+      var name = tab.getAttribute("data-admin-tab");
+      document.getElementById("adminOrdersPane").hidden = name !== "orders";
+      document.getElementById("adminMessagesPane").hidden = name !== "messages";
+      document.getElementById("adminStockPane").hidden = name !== "stock";
+    });
+  });
+  document.getElementById("adminSearch").addEventListener("input", renderOrders);
+  document.getElementById("adminStatusFilter").addEventListener("change", renderOrders);
+  document.getElementById("orderList").addEventListener("change", function(event){
+    var select = event.target.closest("[data-status-for]");
+    if(!select) return;
+    var orders = getOrders();
+    orders.forEach(function(o){
+      if(o.ticket === select.getAttribute("data-status-for")) o.status = select.value;
+    });
+    storageSet(ADMIN_ORDERS_KEY, orders);
+    renderOrders();
+    showToast("Commande " + select.getAttribute("data-status-for") + " : statut « " + select.value + " » enregistré.");
+  });
+  document.getElementById("orderList").addEventListener("click", function(event){
+    var copyBtn = event.target.closest("[data-copy-ticket]");
+    var printBtn = event.target.closest("[data-print-ticket]");
+    var deleteBtn = event.target.closest("[data-delete-order]");
+    var ticket = (copyBtn || printBtn || deleteBtn || {}).getAttribute ?
+      (copyBtn || printBtn || deleteBtn).getAttribute(copyBtn ? "data-copy-ticket" : printBtn ? "data-print-ticket" : "data-delete-order") : null;
+    if(!ticket) return;
+    var order = null;
+    getOrders().forEach(function(o){ if(o.ticket === ticket) order = o; });
+    if(deleteBtn){
+      storageSet(ADMIN_ORDERS_KEY, getOrders().filter(function(o){ return o.ticket !== ticket; }));
+      renderOrders();
+      showToast("Commande " + ticket + " supprimée du panel.");
+      return;
+    }
+    if(!order) return;
+    if(copyBtn) copyText(ticketText(order), "Ticket " + ticket + " copié — colle-le f WhatsApp.");
+    if(printBtn){
+      currentTicketOrder = order;
+      document.getElementById("ticketText").textContent = ticketText(order);
+      document.getElementById("ticketModal").classList.add("open");
+    }
+  });
+  document.getElementById("stockList").addEventListener("change", function(event){
+    var input = event.target.closest("[data-stock-for]");
+    if(!input) return;
+    var stock = storageGet(ADMIN_STOCK_KEY, {});
+    stock[input.getAttribute("data-stock-for")] = Math.max(0, parseInt(input.value,10) || 0);
+    storageSet(ADMIN_STOCK_KEY, stock);
+    renderStock();
+    showToast("Stock mis à jour.");
+  });
+  document.getElementById("ticketCloseBtn").addEventListener("click", function(){
+    document.getElementById("ticketModal").classList.remove("open");
+  });
+  document.getElementById("ticketModal").addEventListener("click", function(event){
+    if(event.target === this) this.classList.remove("open");
+  });
+  document.getElementById("ticketCopyBtn").addEventListener("click", function(){
+    if(currentTicketOrder) copyText(ticketText(currentTicketOrder), "Ticket copié.");
+  });
+  document.getElementById("ticketPrintBtn").addEventListener("click", function(){
+    if(!currentTicketOrder) return;
+    var blob = new Blob([ticketText(currentTicketOrder)], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "ticket-" + currentTicketOrder.ticket + ".txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    showToast("Ticket " + currentTicketOrder.ticket + " téléchargé — prêt à imprimer.");
+  });
+  seedAdminData();
 
   /* Affichage initial d'abord : catalogue, nouveautés, quiz et panier
      doivent apparaître même si l'animation ci-dessous n'est pas supportée. */
