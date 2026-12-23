@@ -1579,6 +1579,14 @@
   .hero .trust-row{margin-top:1.6rem;justify-content:center}
   /* Pastilles lisibles même sur la photo claire du triangle */
   .hero .trust-row li{background:rgba(21,9,16,.68);color:#fdf0ec}
+  /* Pastille livraison posée sur la photo : verre blanc dépoli teinté
+     rose pâle (comme la fourrure claire de la photo), texte prune */
+  .hero .trust-row li.trust-light{
+    background:linear-gradient(140deg,rgba(255,250,248,.94),rgba(248,202,205,.84));
+    backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+    border-color:rgba(255,255,255,.85);color:#261817;text-shadow:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(38,24,23,.28)}
+  .hero .trust-row li.trust-light svg{color:#83595b}
 
   @media (max-width:860px){
     .hero{padding-top:2.6rem;padding-bottom:3.4rem}
@@ -1788,7 +1796,7 @@
         <ul class="trust-row">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Produits authentiques</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Paiement à la livraison</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Livraison partout au Maroc</li>
+          <li class="trust-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Livraison partout au Maroc</li>
         </ul>
       </div>
     </div>
