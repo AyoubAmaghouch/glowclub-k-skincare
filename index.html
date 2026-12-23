@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  img{max-width:100%;display:block}
+  img{max-width:100%;display:block;background:linear-gradient(150deg,#351826,#1d0d16 60%,#2b1420)}
   a{color:inherit;text-decoration:none}
   button,input,select,textarea{font:inherit}
   button{cursor:pointer;border:none;background:none;color:inherit}
@@ -396,8 +396,48 @@
     *{transition-duration:.01ms!important}
   }
 </style>
+<script>
+  /* Si le fichier HTML est ouvert sans le dossier assets/ (par exemple
+     téléchargé seul depuis GitHub), les photos sont introuvables : on les
+     remplace par un visuel GlowClub intégré au lieu d'images cassées.
+     Quand assets/ est présent, les vraies photos s'affichent normalement. */
+  (function(){
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">' +
+      '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#351826"/><stop offset=".55" stop-color="#1d0d16"/>' +
+      '<stop offset="1" stop-color="#2b1420"/></linearGradient>' +
+      '<linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#f8cacd"/><stop offset="1" stop-color="#e58aa0"/></linearGradient></defs>' +
+      '<rect width="1000" height="800" fill="url(#bg)"/>' +
+      '<circle cx="500" cy="345" r="215" fill="none" stroke="#c9a45c" stroke-opacity=".45" stroke-width="2"/>' +
+      '<path d="M500 150 C500 150 365 320 365 425 a135 135 0 0 0 270 0 C635 320 500 150 500 150 Z" fill="url(#drop)"/>' +
+      '<ellipse cx="452" cy="430" rx="34" ry="62" fill="#ffffff" fill-opacity=".38" transform="rotate(-18 452 430)"/>' +
+      '<path d="M688 205 l14 42 42 14 -42 14 -14 42 -14 -42 -42 -14 42 -14 Z" fill="#ecd29a"/>' +
+      '<text x="500" y="655" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="76" fill="#ecd29a">GlowClub</text>' +
+      '<text x="500" y="712" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" letter-spacing="14" fill="#f1adb8">K-SKINCARE</text>' +
+      '</svg>';
+    var FALLBACK = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    function fix(img){
+      if(!img || img.getAttribute("data-fallback")) return;
+      img.setAttribute("data-fallback", "1");
+      img.src = FALLBACK;
+    }
+    document.addEventListener("error", function(event){
+      var target = event.target;
+      if(target && target.tagName === "IMG") fix(target);
+    }, true);
+    document.addEventListener("DOMContentLoaded", function(){
+      var images = document.querySelectorAll("img");
+      for(var i = 0; i < images.length; i++){
+        if(images[i].complete && images[i].naturalWidth === 0) fix(images[i]);
+      }
+    });
+  })();
+</script>
 </head>
 <body>
+<noscript><p style="padding:1rem 1.25rem;background:#ecd29a;color:#2b171d;font-weight:700;text-align:center">Activez JavaScript dans votre navigateur pour voir le catalogue, le panier et le quiz GlowClub.</p></noscript>
 
 <header id="header">
   <a class="brand" href="#accueil" aria-label="GlowClub K-Skincare — Accueil">
@@ -1217,7 +1257,10 @@
       }).join("\n") + "\nLivraison : " + (delivery === 0 ? "offerte" : money(delivery)) +
       "\nTotal à payer à la livraison : " + money(total) + "\nVille : " + lastOrder.city;
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ showToast("Récapitulatif copié."); });
+        navigator.clipboard.writeText(text).then(
+          function(){ showToast("Récapitulatif copié."); },
+          function(){ showToast("Copie non disponible sur ce navigateur."); }
+        );
       } else {
         showToast("Copie non disponible sur ce navigateur.");
       }
@@ -1294,19 +1337,25 @@
     mailLink.remove();
   });
 
-  /* Reveal */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); }
-    });
-  }, {threshold:.1});
-  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-
+  /* Affichage initial d'abord : catalogue, nouveautés, quiz et panier
+     doivent apparaître même si l'animation ci-dessous n'est pas supportée. */
   document.getElementById("year").textContent = new Date().getFullYear();
   renderNew();
   renderCatalogue();
   renderQuiz();
   updateCart();
+
+  /* Reveal */
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, {threshold:.1});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
 </script>
 </body>
 </html>
