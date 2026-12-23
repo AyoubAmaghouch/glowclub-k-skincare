@@ -1226,11 +1226,70 @@
      bordure animée autour de la carte fidélité. */
   @property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 
-  /* Le cadre pulse doucement, sa bordure néon respire */
-  .frame{animation:frameBreathe 5.5s ease-in-out infinite alternate}
+  /* Double bordure néon comme la carte Privilège : anneau extérieur
+     sombre, ligne rose lumineuse, halo doux, puis ligne intérieure
+     fine et claire en retrait, avec filaments aux coins. */
+  .frame{
+    border-width:2px;
+    box-shadow:0 0 0 5px #2a121e,0 0 0 6.5px rgba(241,173,184,.55),
+      0 0 30px rgba(241,173,184,.65),0 0 95px rgba(241,173,184,.40),
+      0 0 200px rgba(229,138,160,.30),inset 0 0 30px rgba(241,173,184,.16);
+    animation:frameBreathe 5.5s ease-in-out infinite alternate;
+  }
   @keyframes frameBreathe{
-    from{border-color:rgba(248,202,205,.72)}
-    to{border-color:rgba(255,238,241,1)}
+    from{border-color:rgba(248,202,205,.78);
+      box-shadow:0 0 0 5px #2a121e,0 0 0 6.5px rgba(241,173,184,.42),
+        0 0 24px rgba(241,173,184,.52),0 0 80px rgba(241,173,184,.32),
+        0 0 170px rgba(229,138,160,.24),inset 0 0 24px rgba(241,173,184,.12)}
+    to{border-color:rgba(255,240,243,1);
+      box-shadow:0 0 0 5px #2a121e,0 0 0 6.5px rgba(248,202,205,.72),
+        0 0 38px rgba(248,202,205,.78),0 0 115px rgba(241,173,184,.50),
+        0 0 220px rgba(229,138,160,.38),inset 0 0 38px rgba(241,173,184,.22)}
+  }
+  /* Ligne intérieure claire, en retrait comme sur la carte */
+  .frame-line{
+    position:absolute;inset:9px;z-index:71;pointer-events:none;
+    border:1px solid rgba(255,216,224,.85);border-radius:19px;
+    box-shadow:0 0 10px rgba(241,173,184,.55),inset 0 0 12px rgba(241,173,184,.30);
+    animation:frameLinePulse 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes frameLinePulse{
+    from{border-color:rgba(255,216,224,.55);
+      box-shadow:0 0 7px rgba(241,173,184,.38),inset 0 0 8px rgba(241,173,184,.20)}
+    to{border-color:rgba(255,242,245,.98);
+      box-shadow:0 0 15px rgba(248,202,205,.72),inset 0 0 17px rgba(241,173,184,.42)}
+  }
+  /* Filaments lumineux aux coins, surtout en haut à droite,
+     comme les voiles roses de la carte Privilège */
+  .frame-line .corner{
+    position:absolute;width:min(380px,60vw);height:min(380px,60vw);
+    pointer-events:none;
+    filter:drop-shadow(0 0 8px rgba(241,173,184,.65));
+    animation:cornerGlow 6.5s ease-in-out infinite alternate;
+  }
+  .frame-line .corner-tr{
+    top:-1px;right:-1px;transform-origin:100% 0;border-radius:0 19px 0 0;
+    background:
+      radial-gradient(circle at 100% 0%,rgba(248,202,205,.36),transparent 46%),
+      radial-gradient(circle at 100% 0%,transparent 104px,rgba(255,226,232,.60) 105px,transparent 107px),
+      radial-gradient(circle at 100% 0%,transparent 152px,rgba(248,202,205,.45) 153px,transparent 155px),
+      radial-gradient(circle at 100% 0%,transparent 208px,rgba(241,173,184,.34) 209px,transparent 211px),
+      radial-gradient(circle at 100% 0%,transparent 272px,rgba(241,173,184,.22) 273px,transparent 275px),
+      linear-gradient(225deg,rgba(248,202,205,.20),transparent 48%);
+  }
+  .frame-line .corner-bl{
+    bottom:-1px;left:-1px;transform-origin:0 100%;border-radius:0 0 0 19px;
+    animation-delay:-3.2s;
+    background:
+      radial-gradient(circle at 0% 100%,rgba(248,202,205,.30),transparent 46%),
+      radial-gradient(circle at 0% 100%,transparent 96px,rgba(255,226,232,.50) 97px,transparent 99px),
+      radial-gradient(circle at 0% 100%,transparent 144px,rgba(248,202,205,.38) 145px,transparent 147px),
+      radial-gradient(circle at 0% 100%,transparent 200px,rgba(241,173,184,.28) 201px,transparent 203px),
+      linear-gradient(45deg,rgba(248,202,205,.16),transparent 48%);
+  }
+  @keyframes cornerGlow{
+    from{opacity:.55;transform:scale(.985)}
+    to{opacity:1;transform:scale(1.015)}
   }
   /* Lumière qui traverse le haut, puis le bas en sens inverse */
   .frame::before,.frame::after{
@@ -1352,6 +1411,8 @@
   }
 
   @media (max-width:860px){
+    .frame-line{inset:6px;border-radius:15px}
+    .frame-line .corner{width:min(230px,58vw);height:min(230px,58vw)}
     .edge-rail{width:14px}
     .edge-left{left:-4px}
     .edge-right{right:-4px}
@@ -1362,11 +1423,11 @@
     .edge-sparkles .s-in-r{right:15px}
   }
   @media print{
-    .edge-rail,.edge-sparkles,.filaments{display:none!important}
+    .edge-rail,.edge-sparkles,.filaments,.frame-line{display:none!important}
     .frame::before,.frame::after,.loyalty-card::before,.loyalty-card::after{display:none!important}
   }
   @media (prefers-reduced-motion:reduce){
-    .frame,.frame::before,.frame::after,.edge-rail i,.edge-sparkles span,
+    .frame,.frame::before,.frame::after,.frame-line,.frame-line .corner,.edge-rail i,.edge-sparkles span,
     .filaments svg,.filaments svg ellipse,.filaments svg circle,
     .loyalty-card,.loyalty-card::before,.loyalty-card::after{animation:none!important}
   }
@@ -1395,9 +1456,14 @@
   </svg>
 </div>
 <div class="frame">
+<div class="frame-line" aria-hidden="true"><i class="corner corner-tr"></i><i class="corner corner-bl"></i></div>
 <div class="edge-rail edge-left" aria-hidden="true"><i></i></div>
 <div class="edge-rail edge-right" aria-hidden="true"><i></i></div>
 <div class="edge-sparkles" aria-hidden="true">
+  <span class="s-right" style="--t:16px;right:38px;--s:19px;--d:-.9s"></span>
+  <span class="s-right" style="--t:64px;right:110px;--s:12px;--d:-2.5s"></span>
+  <span class="s-right" style="--t:118px;right:30px;--s:11px;--d:-3.3s"></span>
+  <span class="s-left" style="--t:calc(100% - 46px);left:42px;--s:15px;--d:-1.7s"></span>
   <span class="s-right" style="--t:.7%;--s:15px;--d:-1.8s"></span>
   <span class="s-left" style="--t:3.5%;--s:16px;--d:0s"></span>
   <span class="s-in-l" style="--t:5.8%;--s:10px;--d:-2.9s"></span>
