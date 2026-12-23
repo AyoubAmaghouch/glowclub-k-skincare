@@ -791,6 +791,136 @@
     .ticket-paper{box-shadow:none;max-height:none;width:100%}
     .ticket-paper .t-actions{display:none!important}
   }
+
+  /* ===== Cartes beaucoup plus transparentes (verre iPhone renforcé) =====
+     Opacité du fond divisée par ~2, flou et saturation nettement plus
+     forts, bordure claire fine conservée. Lisibilité : texte foncé sur
+     les sections blush, ombre de texte douce sur les panneaux sombres. */
+  :root{
+    --glass:linear-gradient(140deg,rgba(255,255,255,.075),rgba(241,173,184,.035) 42%,rgba(255,255,255,.012) 100%);
+    --glass-soft:linear-gradient(140deg,rgba(255,255,255,.05),rgba(241,173,184,.022) 55%,rgba(255,255,255,.008));
+    --glass-border:rgba(255,238,241,.40);
+    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 44px rgba(0,0,0,.22);
+    --glass-blur:blur(38px) saturate(215%);
+    --glass-light:linear-gradient(140deg,rgba(255,255,255,.26),rgba(255,240,243,.13) 55%,rgba(255,255,255,.06));
+    --glass-light-border:rgba(255,255,255,.78);
+    --glass-light-shadow:inset 0 1px 0 rgba(255,255,255,.80),inset 0 -1px 0 rgba(255,255,255,.18),0 18px 44px rgba(104,67,76,.14);
+  }
+
+  /* Halos un peu plus présents derrière le verre, pour voir à travers */
+  .light,.loyalty,.account-contact,#nouveautes,.catalogue{background:
+    radial-gradient(760px 500px at 6% 0%,rgba(229,138,160,.48),transparent 60%),
+    radial-gradient(700px 480px at 96% 96%,rgba(241,173,184,.55),transparent 60%),
+    radial-gradient(620px 440px at 68% 30%,rgba(255,255,255,.50),transparent 62%),
+    linear-gradient(180deg,#f7e6e2,var(--blush) 55%,var(--blush-2))}
+  .quiz{background:radial-gradient(800px 520px at 88% 6%,rgba(241,173,184,.34),transparent 58%),
+    radial-gradient(720px 500px at 2% 100%,rgba(229,138,160,.28),transparent 62%),
+    linear-gradient(180deg,#17100f,#0f0b0b)}
+  .checkout{background:radial-gradient(780px 500px at 0% 0%,rgba(241,173,184,.32),transparent 58%),
+    radial-gradient(700px 480px at 100% 100%,rgba(236,210,154,.18),transparent 60%),
+    linear-gradient(180deg,#1a1112,#120c0c)}
+  .admin-section{background:radial-gradient(780px 500px at 90% 0%,rgba(241,173,184,.32),transparent 58%),
+    radial-gradient(700px 480px at 0% 100%,rgba(229,138,160,.24),transparent 62%),
+    linear-gradient(180deg,#17100f,#0f0b0b)}
+
+  /* Hero + navigation */
+  .hero-badge{background:linear-gradient(140deg,rgba(58,39,35,.36),rgba(38,24,23,.28));
+    backdrop-filter:blur(38px) saturate(215%);-webkit-backdrop-filter:blur(38px) saturate(215%);
+    border-color:rgba(255,238,241,.45);text-shadow:0 1px 12px rgba(0,0,0,.45)}
+  .hero-badge span{color:#fdf0ec}
+  .trust-row li,.icon-btn,.close-btn,.btn-ghost{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+
+  /* Cartes claires : produits, avantages, points fidélité, compte/contact */
+  .product-card,.benefit,.point,.light-panel,.empty,.loyalty-card,.routine-photo{
+    background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:var(--glass-light-border);box-shadow:var(--glass-light-shadow)}
+  .product-card:hover{background:linear-gradient(140deg,rgba(255,255,255,.36),rgba(255,240,243,.19) 55%,rgba(255,255,255,.09));border-color:#fff}
+  .step b{background:rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%)}
+  .product-cat{color:#6e4548}
+  .product-body p{color:#5a3c39}
+  .price b{color:#6e4548}
+  .price s{color:#8a6862}
+  .skin-tags li{background:rgba(255,255,255,.20);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+    border-color:rgba(255,255,255,.65);color:#5f3a3e;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .badge{background:rgba(38,24,23,.30);backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);
+    border-color:rgba(255,238,241,.5);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .benefit p,.point span,.light-panel .panel-sub,.result-line,.empty{color:#5a3c39}
+  .light-panel .form-grid label{color:#6e4548}
+  .add-btn{background:linear-gradient(140deg,rgba(251,217,220,.82),rgba(241,173,184,.64));
+    backdrop-filter:blur(20px) saturate(190%);-webkit-backdrop-filter:blur(20px) saturate(190%)}
+
+  /* Recherche, filtres et champs clairs */
+  .field input,.field select{background:rgba(255,255,255,.24);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:rgba(255,255,255,.78)}
+  .field input:focus,.field select:focus{background:rgba(255,255,255,.40);border-color:#fff}
+  .chip{background:rgba(255,255,255,.20);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:rgba(255,255,255,.72);color:#5a3c39}
+  .chip:hover{background:rgba(255,255,255,.34);border-color:#fff;color:var(--ink)}
+  .chip.active{background:linear-gradient(140deg,rgba(251,217,220,.88),rgba(241,173,184,.72))}
+  .light-panel .form-grid input,.light-panel .form-grid textarea{background:rgba(255,255,255,.22);
+    backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);border-color:rgba(255,255,255,.78)}
+  .light-panel .form-grid input:focus,.light-panel .form-grid textarea:focus{background:rgba(255,255,255,.42);border-color:#fff}
+  .tab{background:rgba(255,255,255,.16);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
+    border-color:rgba(255,255,255,.72);color:#5a3c39}
+  .tab.active{background:linear-gradient(140deg,rgba(58,39,35,.66),rgba(38,24,23,.52));text-shadow:0 1px 10px rgba(0,0,0,.4)}
+
+  /* Panneaux sombres : quiz, commande, profil */
+  .quiz-card,.panel,.quiz-note,.profile{background:var(--glass);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:var(--glass-border);box-shadow:var(--glass-shadow);
+    text-shadow:0 1px 12px rgba(0,0,0,.42)}
+  .option,.routine-item,.summary-empty{background:var(--glass-soft);
+    backdrop-filter:blur(28px) saturate(205%);-webkit-backdrop-filter:blur(28px) saturate(205%);
+    border-color:var(--glass-border);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .option:hover{background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(241,173,184,.07));border-color:rgba(255,240,243,.6)}
+  .option span,.routine-item p,.panel .panel-sub,.quiz-help,.summary-empty{color:#e3c6c0}
+  .payment{background:linear-gradient(140deg,rgba(236,210,154,.11),rgba(255,255,255,.03));
+    backdrop-filter:blur(28px) saturate(205%);-webkit-backdrop-filter:blur(28px) saturate(205%)}
+  .confirmation{background:linear-gradient(140deg,rgba(236,210,154,.13),rgba(255,255,255,.035));
+    backdrop-filter:blur(28px) saturate(205%);-webkit-backdrop-filter:blur(28px) saturate(205%)}
+  .profile-grid div{background:rgba(255,255,255,.04);backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);
+    border-color:rgba(255,238,241,.32)}
+  .form-grid input,.form-grid select,.form-grid textarea{background:var(--glass-soft);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border)}
+  .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{
+    background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(241,173,184,.06));border-color:rgba(255,240,243,.65)}
+
+  /* Panier coulissant */
+  .overlay{background:rgba(21,9,16,.26);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+  .drawer{background:linear-gradient(160deg,rgba(83,42,60,.27),rgba(36,16,25,.21));
+    backdrop-filter:blur(46px) saturate(225%);-webkit-backdrop-filter:blur(46px) saturate(225%);
+    border-left-color:var(--glass-border);text-shadow:0 1px 12px rgba(0,0,0,.45)}
+  .drawer-foot{background:rgba(255,255,255,.035);backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%)}
+  .qty{background:rgba(255,255,255,.05);backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);
+    border-color:rgba(255,238,241,.36)}
+  .toast{background:linear-gradient(140deg,rgba(255,246,222,.82),rgba(236,210,154,.62));
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+
+  /* Panel admin */
+  .admin-login,.stat-card,.order-card,.msg-card,.stock-row{background:var(--glass);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:var(--glass-border);box-shadow:var(--glass-shadow);
+    text-shadow:0 1px 12px rgba(0,0,0,.42)}
+  .admin-note{background:rgba(236,210,154,.045);backdrop-filter:blur(28px) saturate(205%);-webkit-backdrop-filter:blur(28px) saturate(205%);
+    border-color:rgba(236,210,154,.4);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .admin-tab{background:var(--glass-soft);backdrop-filter:blur(28px) saturate(205%);-webkit-backdrop-filter:blur(28px) saturate(205%)}
+  .admin-tab.active{background:linear-gradient(140deg,rgba(251,217,220,.88),rgba(241,173,184,.72));text-shadow:none}
+  .admin-tools input,.admin-tools select,.admin-login input,.status-select,.stock-edit input,.admin-btn{
+    background:rgba(255,255,255,.045);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
+    border-color:var(--glass-border)}
+  .admin-btn:hover{background:rgba(255,255,255,.11)}
+  .admin-btn.whatsapp{background:linear-gradient(140deg,rgba(61,220,132,.88),rgba(31,170,89,.72));text-shadow:none}
+  .admin-empty{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:rgba(241,173,184,.45);color:#e3c6c0;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .admin-head p,.stat-card small,.stock-row p,.msg-meta,.ticket-no small{color:#e3c6c0}
+  .cod{background:rgba(236,210,154,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .admin-login code{background:rgba(248,202,205,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+  @media (max-width:860px){
+    nav.main{background:linear-gradient(160deg,rgba(58,39,35,.38),rgba(10,10,10,.42));
+      backdrop-filter:blur(46px) saturate(225%);-webkit-backdrop-filter:blur(46px) saturate(225%);
+      text-shadow:0 1px 12px rgba(0,0,0,.5)}
+  }
 </style>
 
 <script>
@@ -1211,12 +1341,8 @@
     <div class="admin-note"><b>Prototype :</b> les commandes et messages sont enregistrés dans ce navigateur (localStorage), sur cet appareil uniquement. Pour recevoir les vraies commandes de tous les clients sur plusieurs appareils, il faudra brancher un backend avec base de données et une vraie authentification admin.</div>
 
     <form class="admin-login" id="adminLoginForm">
-      <h3>Connexion admin</h3>
-      <p>Mot de passe de démonstration du prototype :</p>
-      <code>admin123</code>
-      <label>Mot de passe
-        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Mot de passe admin" required />
-      </label>
+      <h3>Panel de démonstration</h3>
+      <p>Prototype local : les données affichées sont celles enregistrées dans ce navigateur, sur cet appareil. La version réelle demandera une connexion admin côté serveur.</p>
       <button class="btn btn-primary" type="submit">Ouvrir le panel</button>
     </form>
 
@@ -1227,7 +1353,7 @@
         <button class="admin-tab active" type="button" data-admin-tab="orders" role="tab" aria-selected="true">Commandes<span class="count" id="ordersCount">0</span></button>
         <button class="admin-tab" type="button" data-admin-tab="messages" role="tab" aria-selected="false">Messages<span class="count" id="messagesCount">0</span></button>
         <button class="admin-tab" type="button" data-admin-tab="stock" role="tab" aria-selected="false">Produits &amp; stock</button>
-        <button class="admin-tab" type="button" id="adminLogout">Se déconnecter</button>
+        <button class="admin-tab" type="button" id="adminLogout">Fermer le panel</button>
       </div>
 
       <div id="adminOrdersPane">
@@ -2083,22 +2209,17 @@
   document.getElementById("adminClose").addEventListener("click", closeAdmin);
   document.getElementById("adminLoginForm").addEventListener("submit", function(event){
     event.preventDefault();
-    if(document.getElementById("adminPassword").value === "admin123"){
-      adminLoggedIn = true;
-      document.getElementById("adminLoginForm").style.display = "none";
-      document.getElementById("adminDash").classList.add("show");
-      renderAdmin();
-      showToast("Bienvenue dans le panel Admin GlowClub.");
-    } else {
-      showToast("Mot de passe incorrect — démo : admin123");
-    }
-    document.getElementById("adminPassword").value = "";
+    adminLoggedIn = true;
+    document.getElementById("adminLoginForm").style.display = "none";
+    document.getElementById("adminDash").classList.add("show");
+    renderAdmin();
+    showToast("Bienvenue dans le panel Admin GlowClub.");
   });
   document.getElementById("adminLogout").addEventListener("click", function(){
     adminLoggedIn = false;
     document.getElementById("adminDash").classList.remove("show");
     document.getElementById("adminLoginForm").style.display = "block";
-    showToast("Panel Admin verrouillé.");
+    showToast("Panel Admin fermé.");
   });
   document.querySelectorAll("[data-admin-tab]").forEach(function(tab){
     tab.addEventListener("click", function(){
