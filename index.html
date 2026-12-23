@@ -973,6 +973,62 @@
   .tab{background:rgba(255,255,255,.09);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);
     border-color:rgba(255,255,255,.68);color:#462b28}
   .step b{background:rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%)}
+
+  /* ===== Cartes 100 % transparentes =====
+     Aucun fond, aucun dégradé, aucun flou d'arrière-plan sur les
+     cartes : seul un fin contour blanc/rose les délimite, et le
+     fond blush de la section traverse la carte sans rupture.
+     Le fond des sections revient exactement à ses couleurs
+     d'origine (halos renforcés retirés). */
+  .light,.loyalty,.account-contact,#nouveautes,.catalogue{
+    background:radial-gradient(760px 500px at 6% 0%,rgba(241,173,184,.34),transparent 60%),
+      radial-gradient(700px 480px at 96% 96%,rgba(248,202,205,.5),transparent 60%),
+      linear-gradient(180deg,#f7e6e2,var(--blush) 55%,var(--blush-2))}
+  .quiz{background:radial-gradient(800px 520px at 88% 6%,rgba(241,173,184,.22),transparent 58%),
+    linear-gradient(180deg,#17100f,#0f0b0b)}
+  .checkout{background:radial-gradient(780px 500px at 0% 0%,rgba(241,173,184,.20),transparent 58%),
+    linear-gradient(180deg,#1a1112,#120c0c)}
+  .admin-section{background:radial-gradient(780px 500px at 90% 0%,rgba(241,173,184,.20),transparent 58%),
+    linear-gradient(180deg,#17100f,#0f0b0b)}
+
+  /* Cartes produits / nouveautés et cartes des sections claires :
+     fond totalement transparent, contour fin seulement */
+  .product-card,.product-card:hover,.benefit,.point,.light-panel,.empty,.loyalty-card,.routine-photo{
+    background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 12px 32px rgba(131,89,91,.10)}
+  .product-body,.product-media{background:transparent}
+  .product-media img{background:transparent}
+  .step b{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.92);box-shadow:none}
+
+  /* Badges, étiquettes peau, filtres, onglets et bouton AJOUTER :
+     transparents eux aussi, contour seulement */
+  .badge{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.92);color:#5a3438;box-shadow:none;
+    text-shadow:0 1px 6px rgba(255,255,255,.7)}
+  .skin-tags li{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.88);color:#4c2c2f;box-shadow:none}
+  .add-btn,.add-btn:hover,.add-btn.added{background:transparent;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(166,83,104,.65);color:#2b171d;box-shadow:none}
+  .chip,.chip:hover{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.88);color:#462b28;box-shadow:none}
+  .chip.active{background:transparent;border-color:rgba(141,75,93,.8);color:#2b171d;
+    box-shadow:inset 0 0 0 1px rgba(141,75,93,.45)}
+  .tab{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,.88);color:#462b28;box-shadow:none}
+  .tab.active{background:transparent;border-color:rgba(141,75,93,.8);color:#2b171d;
+    box-shadow:inset 0 0 0 1px rgba(141,75,93,.45);text-shadow:none}
+
+  /* Panneaux sombres (quiz, commande, admin) : transparents aussi,
+     le fond sombre de la section se voit à travers */
+  .quiz-card,.panel,.option,.option:hover,.routine-item,.summary-empty,
+  .admin-login,.stat-card,.order-card,.msg-card,.stock-row,.admin-empty{
+    background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,238,241,.42);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+  .quiz-note{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border:1px solid rgba(255,238,241,.42);border-left:2px solid var(--gold);box-shadow:none}
 </style>
 
 <script>
