@@ -1253,8 +1253,7 @@
     </div>
     <div class="nav-group nav-right">
       <a href="#fidelite">Privilège</a>
-      <a href="#compte">Mon compte</a>
-      <a class="nav-contact" href="#contact">Contact</a>
+      <a class="nav-contact" href="#compte">Mon compte</a>
     </div>
   </nav>
   <a class="brand" href="#accueil" aria-label="GlowClub K-Skincare — Accueil">
@@ -1265,9 +1264,6 @@
     <span class="brand-sub">K-SKINCARE</span>
   </a>
   <div class="header-actions">
-    <button class="icon-btn" id="searchBtn" aria-label="Rechercher un produit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    </button>
     <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
       <span class="cart-count" id="cartCount">0</span>
@@ -1968,10 +1964,6 @@
   document.getElementById("checkoutBtn").addEventListener("click", function(){
     closeCart();
     document.getElementById("commande").scrollIntoView({behavior:"smooth"});
-  });
-  document.getElementById("searchBtn").addEventListener("click", function(){
-    document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});
-    window.setTimeout(function(){ document.getElementById("searchInput").focus(); }, 550);
   });
   document.addEventListener("keydown", function(event){
     if(event.key === "Escape"){ closeCart(); closeMenu(); }
