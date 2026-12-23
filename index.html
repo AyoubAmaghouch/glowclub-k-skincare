@@ -1564,24 +1564,53 @@
     .silk-left,.silk-right,.silk-corner-tr,.silk-bottom,.silk-bottom-left{animation:none!important}
   }
 
+  /* Hero équilibré : les deux colonnes se répondent. Le bloc de
+     gauche est moins haut (titre un peu plus petit et plus large,
+     espacements resserrés) et le bloc PRIVILÈGE de droite est
+     centré verticalement sur le titre, pas sur tout le bloc de
+     gauche (sous-titre + boutons + badges le poussaient trop bas,
+     avec un grand vide au-dessus). */
+  .hero{padding:clamp(2.6rem,4.5vw,3.8rem) clamp(1.25rem,4.5vw,3.5rem) clamp(3.2rem,5vw,4.5rem)}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+  .hero .eyebrow{margin-bottom:1.1rem}
+  .hero h1{font-size:clamp(2.9rem,5.2vw,4.7rem);line-height:1.04;max-width:11ch}
+  .hero-sub{margin-top:1.3rem}
+  .hero-actions{margin-top:1.9rem}
+  .hero .trust-row{margin-top:1.6rem}
+
   /* Hero : PRIVILÈGE / CARTE FIDÉLITÉ en texte gold centré, sans carte,
-     à la place de la goutte ; badge Nouveautés conservé au-dessus */
+     à la place de la goutte ; badge Nouveautés conservé au-dessus.
+     Remonté pour s'aligner sur le centre du titre de gauche. */
   .hero-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:1.6rem;min-height:clamp(260px,34vw,380px);text-align:center;width:100%}
+    gap:1.45rem;min-height:0;text-align:center;width:100%;
+    align-self:center;justify-self:center;
+    transform:translateY(clamp(-3.4rem,-4.5vw,-2.2rem))}
   .hero-price{position:static}
   .hero-privilege{position:relative;margin:0 auto;max-width:560px;width:100%;text-align:center}
   .hero-privilege-title{
     font-family:var(--serif);font-weight:600;line-height:1.05;white-space:nowrap;
-    font-size:clamp(1.9rem,4.4vw,3.25rem);letter-spacing:.12em;text-indent:.12em;
+    font-size:clamp(2.2rem,4.8vw,3.6rem);letter-spacing:.12em;text-indent:.12em;
     color:var(--gold);text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 26px rgba(236,210,154,.28)}
-  .hero-privilege-line{display:block;width:min(340px,84%);height:1px;margin:1rem auto 1.1rem;
+  .hero-privilege-line{display:block;width:min(380px,84%);height:1px;margin:1.05rem auto 1.15rem;
     background:linear-gradient(90deg,transparent,rgba(236,210,154,.85) 18%,rgba(236,210,154,.85) 82%,transparent)}
   .hero-privilege-sub{
-    font-size:clamp(.68rem,2.6vw,.78rem);font-weight:700;white-space:nowrap;
+    font-size:clamp(.68rem,2.6vw,.82rem);font-weight:700;white-space:nowrap;
     letter-spacing:.4em;text-indent:.4em;
     color:var(--pink-soft);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+
+  /* Empilé et centré dès que les colonnes ne tiennent plus côte à côte */
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr;gap:2.4rem;text-align:center}
+    .hero .eyebrow{justify-content:center}
+    .hero h1{margin-inline:auto}
+    .hero-sub{margin-inline:auto}
+    .hero-actions,.hero .trust-row{justify-content:center}
+    .hero-visual{transform:none;justify-self:center}
+  }
   @media (max-width:860px){
-    .hero-visual{min-height:250px;gap:1.35rem}
+    .hero{padding-top:2.2rem;padding-bottom:3rem}
+    .hero-grid{gap:2rem}
+    .hero-visual{gap:1.25rem}
     .hero-privilege-title{font-size:clamp(1.85rem,9.5vw,2.7rem);letter-spacing:.1em;text-indent:.1em}
     .hero-privilege-sub{letter-spacing:.34em;text-indent:.34em}
   }
