@@ -921,6 +921,85 @@
       backdrop-filter:blur(46px) saturate(225%);-webkit-backdrop-filter:blur(46px) saturate(225%);
       text-shadow:0 1px 12px rgba(0,0,0,.5)}
   }
+
+  /* ===== Encore plus transparent : le fond est rose, donc les cartes
+     deviennent presque claires (opacité ~0,03–0,14) et ce sont les
+     halos prune / rose / doré + les filaments derrière elles qui
+     rendent la transparence visible à travers le verre dépoli. ===== */
+  :root{
+    --glass-light:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,240,243,.07) 55%,rgba(255,255,255,.03));
+    --glass-light-border:rgba(255,255,255,.85);
+    --glass-light-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.14),0 18px 44px rgba(104,67,76,.18);
+    --glass-blur:blur(42px) saturate(230%) brightness(1.04);
+  }
+
+  /* Fond des sections produits : rose plus profond et varié, avec des
+     halos prune, rose vif et doré répartis derrière la grille pour que
+     chaque carte laisse passer une teinte différente. */
+  #nouveautes,.catalogue{position:relative;isolation:isolate;background:
+    radial-gradient(560px 420px at 10% 82%,rgba(131,89,91,.55),transparent 64%),
+    radial-gradient(600px 440px at 38% 58%,rgba(229,138,160,.72),transparent 64%),
+    radial-gradient(560px 420px at 66% 86%,rgba(236,210,154,.58),transparent 64%),
+    radial-gradient(620px 460px at 94% 52%,rgba(166,83,104,.60),transparent 64%),
+    radial-gradient(520px 380px at 24% 8%,rgba(255,255,255,.55),transparent 62%),
+    radial-gradient(520px 380px at 82% 4%,rgba(241,173,184,.65),transparent 62%),
+    linear-gradient(165deg,#f2ccd1 0%,#ecb3bc 38%,#e6a3b0 72%,#de98a6 100%)}
+  /* Filaments lumineux en arcs derrière les cartes, vus à travers le verre */
+  #nouveautes::before,.catalogue::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      repeating-radial-gradient(circle at 12% 88%,transparent 0 52px,rgba(255,255,255,.34) 53px 54px,transparent 55px 112px),
+      repeating-radial-gradient(circle at 90% 12%,transparent 0 58px,rgba(255,240,243,.30) 59px 60px,transparent 61px 124px),
+      repeating-radial-gradient(circle at 52% 118%,transparent 0 70px,rgba(236,210,154,.30) 71px 72px,transparent 73px 148px);
+    filter:drop-shadow(0 0 6px rgba(241,173,184,.55))}
+  #nouveautes>.wrap,.catalogue>.wrap{position:relative;z-index:1}
+
+  /* Autres sections claires : halos plus marqués aussi, pour que leurs
+     cartes presque claires laissent passer la couleur du fond. */
+  .light,.loyalty,.account-contact{background:
+    radial-gradient(700px 500px at 6% 0%,rgba(229,138,160,.58),transparent 62%),
+    radial-gradient(660px 480px at 96% 96%,rgba(236,210,154,.52),transparent 62%),
+    radial-gradient(620px 460px at 62% 42%,rgba(166,83,104,.38),transparent 64%),
+    radial-gradient(560px 420px at 30% 92%,rgba(241,173,184,.55),transparent 62%),
+    linear-gradient(180deg,#f5d9dc,#eec0c7 55%,#e7adb7)}
+
+  /* Cartes presque claires, fort flou d'arrière-plan */
+  .product-card,.benefit,.point,.light-panel,.empty,.loyalty-card,.routine-photo{
+    background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:var(--glass-light-border);box-shadow:var(--glass-light-shadow)}
+  .product-card:hover{background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(255,240,243,.10) 55%,rgba(255,255,255,.05));border-color:#fff}
+
+  /* Texte foncé renforcé pour rester lisible sur le fond rose profond */
+  .product-cat{color:#5a3438}
+  .product-body h3{color:#211213}
+  .product-body p{color:#462b28}
+  .price b{color:#5a3438}
+  .price s{color:#7a5650}
+  .benefit p,.point span,.light-panel .panel-sub,.result-line,.empty{color:#462b28}
+
+  /* Badges, étiquettes peau, filtres et bouton AJOUTER en verre clair */
+  .badge{background:rgba(38,24,23,.20);backdrop-filter:blur(24px) saturate(210%);-webkit-backdrop-filter:blur(24px) saturate(210%);
+    border-color:rgba(255,238,241,.60);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .skin-tags li{background:rgba(255,255,255,.10);backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%);
+    border-color:rgba(255,255,255,.60);color:#4c2c2f;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+  .add-btn{background:linear-gradient(140deg,rgba(251,217,220,.44),rgba(241,173,184,.28));
+    backdrop-filter:blur(22px) saturate(210%);-webkit-backdrop-filter:blur(22px) saturate(210%);
+    border:1px solid rgba(255,255,255,.72);color:#2b171d;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 26px rgba(131,89,91,.22)}
+  .add-btn:hover{background:linear-gradient(140deg,rgba(251,217,220,.58),rgba(241,173,184,.40))}
+  .add-btn.added{background:linear-gradient(140deg,rgba(255,246,222,.55),rgba(236,210,154,.38))}
+  .chip{background:rgba(255,255,255,.10);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:rgba(255,255,255,.68);color:#462b28}
+  .chip:hover{background:rgba(255,255,255,.22);border-color:#fff;color:var(--ink)}
+  .chip.active{background:linear-gradient(140deg,rgba(251,217,220,.55),rgba(241,173,184,.38));color:#2b171d}
+  .field input,.field select{background:rgba(255,255,255,.12);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:rgba(255,255,255,.72);color:#2b171d}
+  .field input:focus,.field select:focus{background:rgba(255,255,255,.26);border-color:#fff}
+  .light-panel .form-grid input,.light-panel .form-grid textarea{background:rgba(255,255,255,.12);
+    backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border-color:rgba(255,255,255,.72)}
+  .light-panel .form-grid input:focus,.light-panel .form-grid textarea:focus{background:rgba(255,255,255,.28);border-color:#fff}
+  .tab{background:rgba(255,255,255,.09);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);
+    border-color:rgba(255,255,255,.68);color:#462b28}
+  .step b{background:rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%)}
 </style>
 
 <script>
