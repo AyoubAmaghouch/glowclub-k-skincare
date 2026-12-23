@@ -353,6 +353,124 @@
   }
   .toast.show{transform:translate(-50%,0)}
 
+  /* ===== Cartes transparentes façon iPhone (verre dépoli) =====
+     Fond translucide prune/rose + flou d'arrière-plan saturé,
+     bordure claire fine, reflet intérieur en haut, grands arrondis.
+     Les halos roses/prune derrière les cartes rendent la
+     transparence visible, comme dans le centre de contrôle iOS. */
+  :root{
+    --glass:linear-gradient(140deg,rgba(255,255,255,.16),rgba(241,173,184,.08) 42%,rgba(255,255,255,.03) 100%);
+    --glass-soft:linear-gradient(140deg,rgba(255,255,255,.11),rgba(241,173,184,.05) 55%,rgba(255,255,255,.02));
+    --glass-border:rgba(255,235,238,.28);
+    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.06),0 22px 55px rgba(0,0,0,.32);
+    --glass-blur:blur(24px) saturate(170%);
+    --glass-light:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,240,243,.28) 55%,rgba(255,255,255,.16));
+    --glass-light-border:rgba(255,255,255,.65);
+    --glass-light-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),0 22px 55px rgba(104,67,76,.20);
+  }
+
+  /* Halos colorés derrière les cartes, pour voir à travers le verre */
+  body{background:
+    radial-gradient(900px 620px at 85% -5%,rgba(229,138,160,.22),transparent 62%),
+    radial-gradient(820px 600px at -10% 35%,rgba(201,164,92,.12),transparent 60%),
+    var(--plum)}
+  #nouveautes{background:
+    radial-gradient(760px 520px at 8% 12%,rgba(229,138,160,.26),transparent 62%),
+    radial-gradient(700px 500px at 94% 88%,rgba(201,164,92,.16),transparent 60%),
+    linear-gradient(180deg,#1a0b14,#150910)}
+  .catalogue{background:
+    radial-gradient(880px 560px at 92% 4%,rgba(241,173,184,.24),transparent 60%),
+    radial-gradient(760px 540px at 4% 96%,rgba(166,83,104,.30),transparent 62%),
+    #180b13}
+  .quiz{background:
+    radial-gradient(880px 560px at 88% 6%,rgba(236,210,154,.20),transparent 58%),
+    radial-gradient(780px 540px at 2% 100%,rgba(229,138,160,.26),transparent 62%),
+    linear-gradient(180deg,#1d0d16,#150910)}
+  .checkout{background:
+    radial-gradient(840px 540px at 0% 0%,rgba(241,173,184,.24),transparent 58%),
+    radial-gradient(760px 520px at 100% 100%,rgba(201,164,92,.16),transparent 60%),
+    #180b13}
+  .light,.loyalty,.account-contact{background:
+    radial-gradient(820px 540px at 6% 0%,rgba(229,138,160,.42),transparent 60%),
+    radial-gradient(760px 520px at 96% 92%,rgba(236,210,154,.38),transparent 60%),
+    radial-gradient(640px 460px at 70% 18%,rgba(255,255,255,.55),transparent 62%),
+    linear-gradient(180deg,#f8e4e6,#f0ccd3)}
+  footer{background:
+    radial-gradient(700px 420px at 88% 0%,rgba(229,138,160,.16),transparent 62%),#10060d}
+
+  /* Navigation et boutons ronds en verre */
+  header.scrolled{background:rgba(53,24,38,.42);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom-color:var(--glass-border);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+  .icon-btn,.close-btn{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 10px 26px rgba(0,0,0,.22)}
+  .icon-btn:hover{background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(241,173,184,.14));border-color:rgba(255,240,243,.5)}
+  .btn-ghost{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.30)}
+  .btn-ghost:hover{background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(241,173,184,.12));border-color:rgba(255,240,243,.55)}
+  .trust-row li{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+
+  /* Hero */
+  .hero-logo-card{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);box-shadow:var(--glass-shadow),0 0 70px rgba(241,173,184,.22)}
+  .hero-logo-card img{background:transparent}
+  .hero-badge{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);border-radius:26px;box-shadow:var(--glass-shadow)}
+  .hero-price{background:linear-gradient(140deg,rgba(255,246,222,.92),rgba(236,210,154,.72));backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 38px rgba(0,0,0,.28)}
+
+  /* Cartes produits : cadre de verre autour de la photo */
+  .product-card{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);border-radius:32px;box-shadow:var(--glass-shadow)}
+  .product-card:hover{border-color:rgba(255,240,243,.52);background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(241,173,184,.11) 45%,rgba(255,255,255,.05))}
+  .product-media{margin:.65rem .65rem 0;border-radius:24px}
+  .badge{background:rgba(53,24,38,.42);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-color:var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
+  .skin-tags li{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,235,238,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .add-btn{background:linear-gradient(140deg,rgba(248,202,205,.92),rgba(241,173,184,.78));backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 28px rgba(229,138,160,.30)}
+  .add-btn.added{background:linear-gradient(140deg,rgba(255,246,222,.94),rgba(236,210,154,.80))}
+
+  /* Recherche, filtres et champs */
+  .field input,.field select,.form-grid input,.form-grid select,.form-grid textarea{
+    background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-color:var(--glass-border);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+  .field input:focus,.field select:focus,.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{
+    background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(241,173,184,.10));border-color:rgba(255,240,243,.6)}
+  .chip{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+  .chip:hover{border-color:rgba(255,240,243,.55)}
+  .chip.active{background:linear-gradient(140deg,rgba(255,246,222,.94),rgba(236,210,154,.80));border-color:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(201,164,92,.30)}
+  .empty{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);border-radius:32px;box-shadow:var(--glass-shadow)}
+
+  /* Sections claires : verre blanc translucide */
+  .benefit,.point{background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-light-border);border-radius:28px;box-shadow:var(--glass-light-shadow)}
+  .routine-photo{background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-light-border);padding:.65rem;box-shadow:var(--glass-light-shadow)}
+  .routine-photo img{border-radius:26px}
+  .loyalty-card{background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-light-border);padding:.65rem;box-shadow:var(--glass-light-shadow)}
+  .loyalty-card img{border-radius:26px}
+  .light-panel{background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-light-border);border-radius:34px;box-shadow:var(--glass-light-shadow)}
+  .light-panel .form-grid input,.light-panel .form-grid textarea{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  .light-panel .form-grid input:focus,.light-panel .form-grid textarea:focus{background:rgba(255,255,255,.62);border-color:#fff}
+  .tab{background:rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-color:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+  .tab.active{background:linear-gradient(140deg,rgba(53,24,38,.88),rgba(36,16,25,.72));border-color:rgba(255,235,238,.4)}
+
+  /* Quiz */
+  .quiz-card{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);border-radius:36px;box-shadow:var(--glass-shadow)}
+  .quiz-note{background:var(--glass-soft);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-left:2px solid var(--gold);border-radius:22px;box-shadow:var(--glass-shadow)}
+  .option{background:var(--glass-soft);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glass-border);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+  .option:hover{background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(241,173,184,.13));border-color:rgba(255,240,243,.55)}
+  .routine-item{background:var(--glass-soft);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glass-border);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.26)}
+  .progress{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+
+  /* Commande, compte, confirmation */
+  .panel{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-border);border-radius:34px;box-shadow:var(--glass-shadow)}
+  .payment{background:linear-gradient(140deg,rgba(236,210,154,.20),rgba(255,255,255,.06));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:rgba(255,240,220,.45);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .confirmation{background:linear-gradient(140deg,rgba(236,210,154,.24),rgba(255,255,255,.07));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:rgba(255,240,220,.5);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)}
+  .summary-empty{background:var(--glass-soft);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--glass-border);border-radius:22px}
+  .profile{background:linear-gradient(140deg,rgba(53,24,38,.72),rgba(36,16,25,.55));backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:26px;box-shadow:var(--glass-shadow)}
+  .profile-grid div{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,235,238,.26);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+
+  /* Panier coulissant et toast en verre */
+  .overlay{background:rgba(21,9,16,.38);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  .drawer{background:linear-gradient(160deg,rgba(83,42,60,.55),rgba(36,16,25,.48));backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);border-left-color:var(--glass-border);box-shadow:inset 1px 0 0 rgba(255,255,255,.18),-30px 0 80px rgba(0,0,0,.40)}
+  .drawer-foot{background:rgba(255,255,255,.06);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-top-color:var(--glass-border)}
+  .cart-item{border-bottom-color:rgba(255,235,238,.16)}
+  .qty{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,235,238,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+  .toast{background:linear-gradient(140deg,rgba(255,246,222,.92),rgba(236,210,154,.78));backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 20px 50px rgba(0,0,0,.32)}
+
+  @media (max-width:860px){
+    nav.main{background:linear-gradient(160deg,rgba(83,42,60,.55),rgba(21,9,16,.50));backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%)}
+  }
   @media (max-width:1080px){
     .product-grid{grid-template-columns:repeat(2,1fr)}
     .hero-grid,.routine-grid,.quiz-layout,.loyalty-grid{grid-template-columns:1fr}
