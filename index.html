@@ -922,10 +922,8 @@
       text-shadow:0 1px 12px rgba(0,0,0,.5)}
   }
 
-  /* ===== Encore plus transparent : le fond est rose, donc les cartes
-     deviennent presque claires (opacité ~0,03–0,14) et ce sont les
-     halos prune / rose / doré + les filaments derrière elles qui
-     rendent la transparence visible à travers le verre dépoli. ===== */
+  /* ===== Cartes presque claires : opacité ~0,03–0,14 et fort flou
+     d'arrière-plan, sur le même fond blush rose qu'avant. ===== */
   :root{
     --glass-light:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,240,243,.07) 55%,rgba(255,255,255,.03));
     --glass-light-border:rgba(255,255,255,.85);
@@ -933,34 +931,9 @@
     --glass-blur:blur(42px) saturate(230%) brightness(1.04);
   }
 
-  /* Fond des sections produits : rose plus profond et varié, avec des
-     halos prune, rose vif et doré répartis derrière la grille pour que
-     chaque carte laisse passer une teinte différente. */
-  #nouveautes,.catalogue{position:relative;isolation:isolate;background:
-    radial-gradient(560px 420px at 10% 82%,rgba(131,89,91,.55),transparent 64%),
-    radial-gradient(600px 440px at 38% 58%,rgba(229,138,160,.72),transparent 64%),
-    radial-gradient(560px 420px at 66% 86%,rgba(236,210,154,.58),transparent 64%),
-    radial-gradient(620px 460px at 94% 52%,rgba(166,83,104,.60),transparent 64%),
-    radial-gradient(520px 380px at 24% 8%,rgba(255,255,255,.55),transparent 62%),
-    radial-gradient(520px 380px at 82% 4%,rgba(241,173,184,.65),transparent 62%),
-    linear-gradient(165deg,#f2ccd1 0%,#ecb3bc 38%,#e6a3b0 72%,#de98a6 100%)}
-  /* Filaments lumineux en arcs derrière les cartes, vus à travers le verre */
-  #nouveautes::before,.catalogue::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:
-      repeating-radial-gradient(circle at 12% 88%,transparent 0 52px,rgba(255,255,255,.34) 53px 54px,transparent 55px 112px),
-      repeating-radial-gradient(circle at 90% 12%,transparent 0 58px,rgba(255,240,243,.30) 59px 60px,transparent 61px 124px),
-      repeating-radial-gradient(circle at 52% 118%,transparent 0 70px,rgba(236,210,154,.30) 71px 72px,transparent 73px 148px);
-    filter:drop-shadow(0 0 6px rgba(241,173,184,.55))}
-  #nouveautes>.wrap,.catalogue>.wrap{position:relative;z-index:1}
-
-  /* Autres sections claires : halos plus marqués aussi, pour que leurs
-     cartes presque claires laissent passer la couleur du fond. */
-  .light,.loyalty,.account-contact{background:
-    radial-gradient(700px 500px at 6% 0%,rgba(229,138,160,.58),transparent 62%),
-    radial-gradient(660px 480px at 96% 96%,rgba(236,210,154,.52),transparent 62%),
-    radial-gradient(620px 460px at 62% 42%,rgba(166,83,104,.38),transparent 64%),
-    radial-gradient(560px 420px at 30% 92%,rgba(241,173,184,.55),transparent 62%),
-    linear-gradient(180deg,#f5d9dc,#eec0c7 55%,#e7adb7)}
+  /* Fond des sections : inchangé, même blush rose qu'avant
+     (dégradé #f7e6e2 → blush → blush-2 défini plus haut).
+     Seules les cartes deviennent presque claires. */
 
   /* Cartes presque claires, fort flou d'arrière-plan */
   .product-card,.benefit,.point,.light-panel,.empty,.loyalty-card,.routine-photo{
@@ -968,7 +941,7 @@
     border-color:var(--glass-light-border);box-shadow:var(--glass-light-shadow)}
   .product-card:hover{background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(255,240,243,.10) 55%,rgba(255,255,255,.05));border-color:#fff}
 
-  /* Texte foncé renforcé pour rester lisible sur le fond rose profond */
+  /* Texte foncé renforcé pour rester lisible à travers le verre clair */
   .product-cat{color:#5a3438}
   .product-body h3{color:#211213}
   .product-body p{color:#462b28}
